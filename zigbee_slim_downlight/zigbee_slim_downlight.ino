@@ -37,8 +37,8 @@
 #error "Select Tools -> Zigbee mode: 'Zigbee ZCZR (coordinator/router)' (and the matching partition scheme)."
 #endif
 
-// ---------- Optional OTA (disabled for now) ----------
-// Set to 1 to include the Zigbee OTA client. Requires a core that has these calls.
+// ---------- Zigbee OTA ----------
+// Set to 0 to build without the Zigbee OTA client. Requires a core that has these calls.
 #define ENABLE_OTA 1
 #define OTA_UPGRADE_RUNNING_FILE_VERSION  20
 #define OTA_UPGRADE_MANUFACTURER          0x1001
