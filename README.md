@@ -61,15 +61,43 @@ The RGB power adjustment matters a lot. The red, green and blue strings differ g
 const float RGB_GAIN[3] = { 1.0f, 0.7f, 0.18f };   // R, G, B
 ```
 
-If you adapt this to your own light, expect to experiment with these:
+If you adapt this to your own light, expect to experiment with these values. They are tuned by eye against a reference bulb, not with a colorimeter.
 
-- Keep every value at or below 1.0, and trim the strongest channels instead of boosting the weakest.
-- Yellow looks too green: lower G.
-- Purple looks too blue or lavender, or cyan looks too blue: lower B.
-- `RGB_GAMMA` (2.2) shapes mid-range colors.
-- `WHITE_LUX` evens out brightness across the color temperature range. It holds lux readings from my light, so measure your own.
+### How the gain works
 
-Comparing side by side with a reference bulb set to the same color makes this much easier.
+- Home Assistant sends a color and a brightness. The sketch scales the color by the brightness, applies the gamma curve (`RGB_GAMMA`, 2.2) to each channel, and then multiplies each channel by its `RGB_GAIN`.
+- Because the gain is applied after gamma, on the linear output, the balance between red, green and blue is the same at every brightness level. One number per channel is enough. There is no separate curve for low, mid and high brightness.
+- A gain of 1.0 means no change. Keep every value at or below 1.0. A gain can only reduce a channel, so you balance the mix by trimming the strongest channels, not by boosting the weakest.
+- The white channels are tuned separately (see `WHITE_LUX` below).
+
+### Tuning process
+
+The trick is to judge the secondary colors (yellow, cyan and magenta). Each one is a mix of only two primaries, so when it looks wrong you only have two suspects, and the one that looks too strong is the one to trim. One primary stays at full power (1.0) and becomes your reference channel. The other two are each trimmed against it.
+
+1. **Set up a reference.** Put a Philips Hue bulb (or any bulb whose colors you trust) next to your light, aimed at the same surface. Set both to the same color from Home Assistant, so the only difference you see is your light's channel balance.
+2. **Start with all three gains at 1.0.**
+3. **Begin with the most washed-out secondary color.** Compare it with the Hue and decide which of its two primaries is overpowering the other. Lower that one. The other primary stays at 1.0 and is your reference channel.
+
+   | Secondary color | Made of | What you see | What to change |
+   | --- | --- | --- | --- |
+   | Yellow | Red + green | Too green | Lower G |
+   | Purple / magenta | Red + blue | Too blue or lavender | Lower B |
+   | Cyan | Green + blue | Too blue | Lower B |
+
+4. **Adjust in small steps.** Reflash and compare again until that color matches the Hue.
+5. **For the second color, use the reference channel and the third primary.** This is the secondary color made from the channel you did not lower and the channel you haven't touched yet. Lower that remaining channel until the color matches the Hue.
+6. **The third secondary color is your check.** It is made from the two channels you lowered, so you have not compared them with each other yet. If each one was balanced correctly against the reference channel, this color should already match the Hue without changes. If it doesn't, one of the two gains is off, so go back and recheck.
+
+   Example from my light: purple (red + blue) was the most washed out, and blue was overpowering, so I lowered B and left R at 1.0 as the reference. Lowering blue also improved cyan. Yellow (red + green) was next, so I lowered G, again against R. Cyan (green + blue) is made of the two lowered channels, so it was the check.
+
+7. **Finally, dim the lights and check the colors again.** In my testing the colors held up when dimming. The gamma curve (`RGB_GAMMA`) is applied to each channel before the gain, which makes dimming follow the same curve as the colors Home Assistant sends. If your colors shift at low brightness, try adjusting `RGB_GAMMA` first.
+
+Keep every gain at or below 1.0 and trim the strongest channels, so you never ask a channel for more than it can give.
+
+### Other settings
+
+- `RGB_GAMMA` (2.2) shapes mid-range colors. Change it only if the mid-brightness colors look wrong after the gains are right.
+- `WHITE_LUX` evens out brightness across the color temperature range. It holds lux readings from my light, taken at five color temperatures, so measure your own. This table is across color temperature, not brightness.
 
 ## Features
 
