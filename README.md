@@ -72,7 +72,7 @@ If you adapt this to your own light, expect to experiment with these values. The
 
 ### Tuning process
 
-The trick is to judge the secondary colors (yellow, cyan and magenta). Each one is a mix of only two primaries, so when it looks wrong you only have two suspects, and the one that looks too strong is the one to trim. One primary stays at full power (1.0) and becomes your reference channel. The other two are each trimmed against it.
+The trick is to judge the secondary colors (yellow, cyan and magenta). Each one is a mix of only two primaries, so when it looks wrong you only have two suspects, and the one that looks too strong is the one to trim. The weakest primary stays at full power (1.0) and becomes your reference channel. The other two are each trimmed against it.
 
 1. **Set up a reference.** Put a Philips Hue bulb (or any bulb whose colors you trust) next to your light, aimed at the same surface. Set both to the same color from Home Assistant, so the only difference you see is your light's channel balance.
 2. **Start with all three gains at 1.0.**
