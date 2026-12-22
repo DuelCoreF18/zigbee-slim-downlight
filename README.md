@@ -2,6 +2,12 @@
 Zigbee firmware for the Lumary 6" canless RGBCW recessed light (13W, 1000lm), with the stock controller swapped for a Seeed XIAO ESP32C6. This Arduino sketch runs it as a Zigbee router for Home Assistant (ZHA), with color and warm/cold white. Built on this model, but the pin map and notes can help you work out the wiring on similar downlights.
 
 
+## Why this exists
+
+When I started, I could find Zigbee light examples for RGB or for tunable white, but nothing that handled both RGB and cool/warm white in one light. The stock Arduino and ESPHome Zigbee examples drive a single RGB LED, and Home Assistant's own five-channel support is RGB or white, not both together.
+
+This sketch fills that gap. It appears in ZHA as one color-dimmable light with XY color and color temperature. Behind that, it converts XY color to the three color channels, blends warm and cold white for color temperature, never runs both sets at once, and caps the estimated current so the LED driver isn't overloaded.
+
 ![XIAO ESP32C6 wired to the LED driver board](docs/wiring-closeup.jpg)
 
 ## Warning
