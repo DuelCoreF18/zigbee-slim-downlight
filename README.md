@@ -33,6 +33,8 @@ The LED driver board on my light is marked `JBT-S1003-HGL REV3.0`. With the orig
 | Cool white LED   | Black      | D6       | 16   |
 | Warm white LED   | White      | D5       | 23   |
 
+You can use different XIAO pins for the LED channels if you update the `PIN_` definitions in the sketch. I chose this order because it was the most efficient route from the XIAO to my LED driver board and reduces confusion from crossing wires. In mine, only the ground and 3.3 V wires cross each other.
+
 ![Wires soldered to the back of the XIAO](docs/xiao-pads.jpg)
 
 The LED driver label reads 30 Vdc max, 400 mA max. Outputs are active high; set `INVERT_OUTPUT` if your driver stage is inverted.
